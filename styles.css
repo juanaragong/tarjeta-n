@@ -1,0 +1,225 @@
+:root{
+  --gold:#b28b2d;
+  --red:#8f2c2c;
+}
+
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:system-ui, sans-serif;
+  background:linear-gradient(180deg,#f9fafb,#e5e7eb);
+  padding: 18px; /* para que no quede pegado arriba */
+}
+
+/* =========================
+   TARJETA
+   ========================= */
+.card{
+  position:relative;
+  z-index:2;
+  background:white;
+  max-width:760px;
+  width:100%;
+  border-radius:20px;
+  box-shadow:0 20px 55px rgba(0,0,0,.18);
+  overflow:hidden;
+  animation:fadeIn 1s ease-out;
+}
+
+header{
+  text-align:center;
+  padding:20px 20px 10px;
+}
+
+/* LOGO */
+.logoBox{
+  width:90px;
+  height:90px;
+  margin:0 auto 8px;
+  border:1px solid #e5e7eb;
+  border-radius:14px;
+  background:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.logoImg{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  padding:10px;
+}
+
+/* CUENTA REGRESIVA */
+.countdown{
+  width:fit-content;
+  margin:0 auto 10px;
+  padding:10px 14px;
+  border:1px solid #e5e7eb;
+  border-radius:14px;
+  background:rgba(255,255,255,.9);
+}
+
+.countdown__title{
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.03em;
+  text-transform:uppercase;
+  opacity:.8;
+}
+
+.countdown__time{
+  font-family:ui-monospace,Consolas,monospace;
+  font-size:18px;
+  font-weight:900;
+}
+
+/* TITULO */
+h1{
+  margin:10px 0 0;
+  font-size:clamp(3rem,6vw,4.5rem);
+  line-height:1;
+  text-transform:uppercase;
+}
+
+.gold{color:var(--gold);font-weight:900;display:block;}
+.red{color:var(--red);font-weight:900;display:block;}
+
+/* CONTENIDO */
+.content{
+  padding:0 26px 20px;
+  text-align:center;
+  font-size:18px;
+}
+
+.code{
+  font-family:ui-monospace,Consolas,monospace;
+  background:#f3f4f6;
+  border:1px solid #e5e7eb;
+  border-radius:999px;
+  padding:2px 8px;
+  white-space:nowrap;
+}
+
+blockquote{
+  margin:18px auto;
+  padding:14px 16px;
+  max-width:640px;
+  border-left:5px solid rgba(178,139,45,.7);
+  background:#f9fafb;
+  border-radius:12px;
+  color:#4b5563;
+  font-style:italic;
+}
+
+/* FOOTER */
+footer{
+  background:linear-gradient(90deg,var(--red),var(--gold));
+  color:white;
+  text-align:center;
+  padding:14px;
+  font-weight:700;
+}
+
+/* =========================
+   🎄 LUCES DEL PINO
+   ========================= */
+svg .light{
+  opacity:.2;
+  animation:blink 1s infinite steps(2,end);
+}
+
+svg .l1{animation-delay:0s;}
+svg .l2{animation-delay:.2s;}
+svg .l3{animation-delay:.4s;}
+svg .l4{animation-delay:.6s;}
+svg .l5{animation-delay:.8s;}
+svg .l6{animation-delay:1s;}
+
+@keyframes blink{
+  0%{opacity:.2;}
+  50%{opacity:1;}
+  100%{opacity:.2;}
+}
+
+/* =========================
+   ❄️ NIEVE
+   ========================= */
+.snow{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:1;
+  overflow:hidden;
+}
+
+.snow__layer{
+  position:absolute;
+  inset:-200px 0 0 0;
+  background-repeat:repeat;
+  background-size:600px 600px;
+  animation:snowFall linear infinite;
+}
+
+.snow__layer--1{
+  background-image:
+    radial-gradient(circle,rgba(255,255,255,.9) 2px,transparent 3px),
+    radial-gradient(circle,rgba(255,255,255,.6) 1.5px,transparent 3px);
+  animation-duration:14s;
+}
+
+.snow__layer--2{
+  background-image:
+    radial-gradient(circle,rgba(255,255,255,.8) 2px,transparent 3px),
+    radial-gradient(circle,rgba(255,255,255,.5) 1px,transparent 2.5px);
+  animation-duration:22s;
+  opacity:.6;
+}
+
+.snow__layer--3{
+  background-image:
+    radial-gradient(circle,rgba(255,255,255,.7) 1.2px,transparent 2.5px);
+  animation-duration:30s;
+  opacity:.4;
+}
+
+@keyframes snowFall{
+  from{transform:translateY(-200px) translateX(0);}
+  to{transform:translateY(110vh) translateX(120px);}
+}
+
+/* =========================
+   🎅 SANTA (CSS)
+   ========================= */
+.santa{
+  position:fixed;
+  top:18px;
+  left:-40vw;
+  font-size:64px;
+  z-index:3;
+  pointer-events:none;
+  filter:drop-shadow(0 6px 8px rgba(0,0,0,.3));
+  animation:santaFly 14s linear infinite;
+}
+
+@keyframes santaFly{
+  from{transform:translateX(0);}
+  to{transform:translateX(170vw);}
+}
+
+/* ENTRADA */
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(20px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* Accesibilidad */
+@media (prefers-reduced-motion: reduce){
+  .snow__layer,
+  svg .light,
+  .santa{animation:none;}
+}

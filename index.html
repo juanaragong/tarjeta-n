@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Felices Fiestas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<!-- ❄️ NIEVE -->
+<div class="snow" aria-hidden="true">
+  <div class="snow__layer snow__layer--1"></div>
+  <div class="snow__layer snow__layer--2"></div>
+  <div class="snow__layer snow__layer--3"></div>
+</div>
+
+<!-- 🎅 SANTA (con estilo inline de respaldo por si no carga CSS) -->
+<div class="santa" aria-hidden="true"
+     style="position:fixed;top:18px;left:-40vw;z-index:9999;font-size:64px;pointer-events:none;">
+  🎅🛷
+</div>
+
+<section class="card">
+
+  <header>
+    <!-- LOGO -->
+    <div class="logoBox">
+      <img src="assets/logo.png" alt="Logo Instituto" class="logoImg">
+    </div>
+
+    <!-- ⏳ RELOJ / CUENTA REGRESIVA -->
+    <div class="countdown" role="status" aria-live="polite">
+      <div class="countdown__title">Faltan para Navidad</div>
+      <div class="countdown__time" id="countdown">Cargando...</div>
+    </div>
+
+    <!-- PINO -->
+    <svg viewBox="0 0 160 160" width="140" height="140" aria-hidden="true">
+      <polygon points="80,10 30,65 55,65 20,105 55,105 35,135 125,135 105,105 140,105 105,65 130,65"
+               fill="#1f7a3b"/>
+      <rect x="72" y="122" width="16" height="26" fill="#7a4a22"/>
+      <circle cx="80" cy="12" r="10" fill="#f5c542"/>
+
+      <!-- LUCES -->
+      <circle class="light l1" cx="60" cy="72" r="6" fill="#ff4d4d"/>
+      <circle class="light l2" cx="98" cy="70" r="6" fill="#4dd2ff"/>
+      <circle class="light l3" cx="75" cy="92" r="6" fill="#ffd24d"/>
+      <circle class="light l4" cx="105" cy="96" r="6" fill="#c44dff"/>
+      <circle class="light l5" cx="55" cy="106" r="6" fill="#4dff88"/>
+      <circle class="light l6" cx="98" cy="112" r="6" fill="#ff4d4d"/>
+    </svg>
+
+    <h1>
+      <span class="gold">Felices</span>
+      <span class="red">Fiestas</span>
+    </h1>
+  </header>
+
+  <div class="content">
+    <p>
+      Les deseo una
+      <span class="code">Console.WriteLine("Feliz Navidad")</span>
+      &amp;
+      <span class="code">MessageBox.Show("Año Nuevo 2026")</span>
+      lleno de éxitos, alegría y memoria suficiente para ejecutar todos los sueños sin overflow.
+    </p>
+
+    <blockquote>
+     “Que sus algoritmos encuentren siempre la mejor solución, sus variables tengan propósito y su vida esté libre de excepciones no controladas.”
+    </blockquote>
+
+    <p>
+      Nos vemos en el próximo <span class="code">.cs</span>
+      que codifiquemos juntos.
+    </p>
+
+    <p>
+      <strong>Juan Agustín Aragón Guardado</strong><br>
+      <span class="code">return true;</span>
+    </p>
+  </div>
+
+  <footer>
+    Instituto Tecnológico Superior de Lerdo<br>
+    #SomosTecLerdo #SomosCorrecaminos
+  </footer>
+
+</section>
+
+<script>
+  // 🎅 Movimiento de Santa (por si CSS no carga)
+  (function santaFallback(){
+    const santa = document.querySelector(".santa");
+    if(!santa) return;
+    let x = -40; // vw
+    setInterval(() => {
+      x += 1;                 // velocidad
+      if (x > 140) x = -40;   // reinicia
+      santa.style.left = x + "vw";
+    }, 40);
+  })();
+
+  // ⏳ Cuenta regresiva a Navidad
+  function nextChristmas(now){
+    const y = now.getFullYear();
+    let target = new Date(y, 11, 25, 0, 0, 0); // 25 dic 00:00
+    if(now > target) target = new Date(y + 1, 11, 25, 0, 0, 0);
+    return target;
+  }
+
+  function pad(n){ return String(n).padStart(2, "0"); }
+
+  function updateCountdown(){
+    const el = document.getElementById("countdown");
+    if(!el) return;
+
+    const now = new Date();
+    const target = nextChristmas(now);
+    const diffSec = Math.max(0, Math.floor((target - now) / 1000));
+
+    const d = Math.floor(diffSec / 86400);
+    const h = Math.floor((diffSec % 86400) / 3600);
+    const m = Math.floor((diffSec % 3600) / 60);
+    const s = diffSec % 60;
+
+    el.textContent = `${d}d ${pad(h)}h ${pad(m)}m ${pad(s)}s`;
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+</script>
+
+</body>
+</html>
